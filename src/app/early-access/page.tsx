@@ -34,14 +34,36 @@ export default function EarlyAccessPage() {
   const [loginError, setLoginError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleRequestSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    console.log("Early access request:", requestForm);
-    setRequestSubmitted(true);
-    setIsSubmitting(false);
+    setSubmitError("");
+
+    try {
+      const response = await fetch('/api/early-access', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestForm),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to submit request');
+      }
+
+      console.log("Early access request submitted successfully:", requestForm);
+      setRequestSubmitted(true);
+    } catch (error) {
+      console.error("Error submitting request:", error);
+      setSubmitError(error instanceof Error ? error.message : 'An unexpected error occurred');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
@@ -163,10 +185,6 @@ export default function EarlyAccessPage() {
                               <RadioGroupItem value="pro" id="r2" />
                               <Label htmlFor="r2">Pro</Label>
                             </div>
-                            <div className="flex items-center space-x-2">
-                              <RadioGroupItem value="enterprise" id="r3" />
-                              <Label htmlFor="r3">Enterprise</Label>
-                            </div>
                           </RadioGroup>
                         </div>
                         
@@ -174,6 +192,13 @@ export default function EarlyAccessPage() {
                           <Label htmlFor="useCase" className="text-sm font-medium">Primary Use Case</Label>
                           <Textarea id="useCase" required value={requestForm.useCase} onChange={(e) => setRequestForm({...requestForm, useCase: e.target.value})} placeholder="Describe how you plan to use GitMesh..." className="mt-1 min-h-[100px]"/>
                         </div>
+
+                        {submitError && (
+                          <div className="flex items-center gap-x-3 p-3 border border-red-200 rounded-lg bg-red-50 text-red-700">
+                            <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+                            <p className="text-sm font-medium">{submitError}</p>
+                          </div>
+                        )}
                                                 
                         <Button type="submit" disabled={isSubmitting} className="w-full h-11">
                           {isSubmitting ? ( <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Submitting...</> ) : "Submit Request"}
@@ -181,11 +206,17 @@ export default function EarlyAccessPage() {
                       </form>
                     ) : (
                       <div className="text-center py-8">
-                        <h3 className="text-xl font-semibold text-slate-900 mb-2">Request Submitted</h3>
-
-                        <Badge variant="secondary">
+                        <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                        <h3 className="text-xl font-semibold text-slate-900 mb-2">Request Submitted Successfully!</h3>
+                        <p className="text-slate-600 mb-4">
+                          Thank you for your interest in GitMesh. We've received your early access request and sent a confirmation email to <strong>{requestForm.email}</strong>.
+                        </p>
+                        <Badge variant="secondary" className="mb-4">
                           Review time is typically within a week.
                         </Badge>
+                        <p className="text-sm text-slate-500">
+                          You'll receive an access code via email if your application is approved.
+                        </p>
                       </div>
                     )}
                   </CardContent>
