@@ -147,36 +147,65 @@ export default function OurServicePage() {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  const faqs = [
-    {
-      question: "Can I upgrade or downgrade my plan anytime?",
-      answer: "Yes, you can change plans at the end of your current billing cycle. Upgrades can be queued in advance."
-    },
-    {
-      question: "What happens if I exceed my API limits?",
-      answer: "Free users reset monthly. Pro users get limited overages with alerts, while Enterprise plans offer custom limits."
-    },
-    {
-      question: "Do you offer refunds?",
-      answer: "No refunds at the moment. We recommend trying the Open Source before upgrading."
-    },
-    {
-      question: "Can I use my own API keys?",
-      answer: "Yes, if you self-host the Open Source version. Free and Pro plans require our managed keys."
-    },
-    {
-      question: "Do we get a Pro trial?",
-      answer: "Not yet. We'll add trials after the beta stabilizes. Early access users get priority for upcoming trials."
-    },
-    {
-      question: "What kind of support do I get?",
-      answer: "Open Source: community support. Free: email replies within a week. Pro: priority email support within 48h."
-    },
-    {
-      question: "Is my data secure?",
-      answer: "Yes. We use enterprise-grade encryption at rest and in transit. Pro/Enterprise add SSO, Vault, audit logs, and Razorpay integration."
-    }
-  ];
+const faqs = [
+  {
+    question: "Can I upgrade or downgrade my plan anytime?",
+    answer: "Absolutely! You’re free to upgrade or downgrade plans at the end of any billing cycle, and future upgrades can also be scheduled ahead of time."
+  },
+  {
+    question: "What if I exceed my AI analysis or API limits?",
+    answer: "You'll receive email alerts as you approach usage limits. Personal and Pro plans offer limited overages, while Enterprise can set fully custom quotas depending on your team’s needs."
+  },
+  {
+    question: "Do you offer refunds?",
+    answer: "Currently, we do not offer refunds for paid plans. You can explore the Open Source edition entirely free before upgrading."
+  },
+  {
+    question: "Can I use my own API keys?",
+    answer: "Yes! Self-hosted Open Source users control their own API keys and infrastructure. Managed Personal or Pro plans utilize GitMesh’s secure keys for best reliability."
+  },
+  {
+    question: "Do I get a trial for Pro features?",
+    answer: "Trials are coming soon after our beta launch. Early access users will be the first to get priority trial invitations."
+  },
+  {
+    question: "What support options do I get?",
+    answer: "Open Source users receive community-powered support. Personal plan members receive direct email support within 72 hours, while Pro users get priority replies within 48 hours. Enterprise teams are assigned a dedicated account manager."
+  },
+  {
+    question: "Is my data secure?",
+    answer: "Yes, your data is protected using enterprise-grade AES encryption at rest and in transit. Pro/Enterprise plans offer additional options like SSO, Vault integration, audit logs, and secure payment channels."
+  },
+  {
+    question: "Can GitMesh handle very large repositories?",
+    answer: "Yes! Pro and Enterprise plans are optimized for performance on large repositories and high token limits, so your AI analysis scales with your code."
+  },
+  // {
+  //   question: "How do bounties and gamification work?",
+  //   answer: "Starting with Personal plans, maintainers can set up bounty tasks. Contributors earn rewards for solving issues, participate in leaderboards and unlock badges as they contribute more."
+  // },
+  // {
+  //   question: "What integrations are available?",
+  //   answer: "GitMesh integrates with popular Git platforms such as GitHub and GitLab, with more integrations for project management, compliance, and cloud providers coming soon."
+  // },
+  // {
+  //   question: "Can I migrate from the Open Source edition to a paid/hosted plan?",
+  //   answer: "Yes! You can import your projects from the Open Source edition into Personal, Pro, or Enterprise plans with just a few clicks."
+  // },
+  // {
+  //   question: "Is there a discount for student, non-profit, or open source organizations?",
+  //   answer: "We love supporting education and open source. Verified student users and eligible organizations can request special discounts or free upgrades through our support team."
+  // },
+  // {
+  //   question: "What happens to my data if I cancel my subscription?",
+  //   answer: "Before cancellation, you can export all your data using our tools. For managed accounts, data is retained for 30 days after cancellation, then securely deleted."
+  // },
+  // {
+  //   question: "Can I run GitMesh on-premise?",
+  //   answer: "Enterprise customers can deploy GitMesh fully on-premise or in their cloud for maximum control and compliance."
+  // }
+];
+
 
   return (
     <div className="min-h-screen bg-white">
