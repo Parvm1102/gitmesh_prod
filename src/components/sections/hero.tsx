@@ -1,13 +1,36 @@
 import Image from 'next/image';
+import LiquidEther from '@/components/ui/LiquidEther';
 
 const HeroSection = () => {
   return (
     <section
       id="hero-banner"
-      className="flex min-h-screen w-full items-center justify-center bg-brand-black p-2 pt-20 md:p-4 md:pt-4"
+      className="relative flex min-h-screen w-full items-center justify-center bg-brand-black p-2 pt-20 md:p-4 md:pt-4"
     >
+      {/* Liquid Ether Cursor Animation */}
+      <div className="absolute inset-0 z-0">
+        <LiquidEther
+          colors={['#5227FF', '#FF9FFC', '#B19EEF']}
+          mouseForce={20}
+          cursorSize={100}
+          isViscous={false}
+          viscous={30}
+          iterationsViscous={32}
+          iterationsPoisson={32}
+          resolution={0.8}
+          isBounce={false}
+          autoDemo={false}
+          autoSpeed={0}
+          autoIntensity={0}
+          takeoverDuration={0}
+          autoResumeDelay={0}
+          autoRampDuration={0}
+          style={{ width: '100%', height: '100%' }}
+        />
+      </div>
+
       {/* Mobile-first responsive container */}
-      <div className="relative w-full max-w-7xl">
+      <div className="relative z-10 w-full max-w-7xl">
         <Image
           src="/gitmesh_bg.gif"
           alt="GitMesh open-source"
@@ -20,7 +43,7 @@ const HeroSection = () => {
         />
 
         {/* Overlay content with improved mobile responsiveness */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-black/20 p-2 md:gap-6 md:p-6 lg:gap-8 lg:p-8">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-black/10 p-2 md:gap-6 md:p-6 lg:gap-8 lg:p-8">
           <Image
             src="/gitmesh.png"
             alt="GitMesh Logo"
