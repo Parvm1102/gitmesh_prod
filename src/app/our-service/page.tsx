@@ -1,50 +1,176 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navigation from "@/components/sections/navigation";
 import Footer from "@/components/sections/footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Check, X, Zap, Shield, Crown, Star, ArrowRight, Sparkles, Github, Code, Users, Mail, ChevronDown, HelpCircle } from "lucide-react";
+import { Check, X, Zap, Shield, Crown, Star, ArrowRight, Sparkles, Github, Code, Users, Mail, ChevronDown, HelpCircle, Globe } from "lucide-react";
 
 export default function OurServicePage() {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
+  const [selectedCurrency, setSelectedCurrency] = useState<string>("INR");
+  const [showCurrencyDropdown, setShowCurrencyDropdown] = useState(false);
+  const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({
+    INR: 1,
+    USD: 0.011,
+    EUR: 0.0097,
+    GBP: 0.0084,
+    JPY: 1.68,
+    AUD: 0.017
+  });
+  const [isLoadingRates, setIsLoadingRates] = useState(false);
+  const [isApiFailed, setIsApiFailed] = useState(false);
+
+  const currencySymbols = {
+    INR: "₹",
+    USD: "$",
+    EUR: "€",
+    GBP: "£",
+    JPY: "¥",
+    AUD: "A$"
+  };
+
+  const currencies = [
+    { code: "INR", name: "Indian Rupee", flag: "🇮🇳" },
+    { code: "USD", name: "US Dollar", flag: "🇺🇸" },
+    { code: "EUR", name: "Euro", flag: "🇪🇺" },
+    { code: "GBP", name: "British Pound", flag: "🇬🇧" },
+    { code: "JPY", name: "Japanese Yen", flag: "🇯🇵" },
+    { code: "AUD", name: "Australian Dollar", flag: "🇦🇺" }
+  ];
+
+  // Fetch live exchange rates
+  const fetchExchangeRates = async () => {
+    setIsLoadingRates(true);
+    setIsApiFailed(false);
+    try {
+      const response = await fetch(`https://api.exchangerate-api.com/v4/latest/INR`);
+      const data = await response.json();
+      
+      if (data && data.rates) {
+        setExchangeRates({
+          INR: 1,
+          USD: data.rates.USD || 0.011,
+          EUR: data.rates.EUR || 0.0097,
+          GBP: data.rates.GBP || 0.0084,
+          JPY: data.rates.JPY || 1.68,
+          AUD: data.rates.AUD || 0.017
+        });
+      } else {
+        setIsApiFailed(true);
+      }
+    } catch (error) {
+      console.error('Failed to fetch exchange rates:', error);
+      setIsApiFailed(true);
+    } finally {
+      setIsLoadingRates(false);
+    }
+  };
+
+  const convertPrice = (inrPrice: number, targetCurrency: string) => {
+    const convertedPrice = inrPrice * exchangeRates[targetCurrency];
+    if (targetCurrency === 'JPY') {
+      return Math.round(convertedPrice);
+    }
+    return Math.round(convertedPrice * 100) / 100;
+  };
+
+  const formatPrice = (price: number, currency: string) => {
+    const symbol = currencySymbols[currency];
+    const prefix = isApiFailed && currency !== 'INR' ? '~' : '';
+    return `${prefix}${symbol}${price}`;
+  };
+
+  const CurrencyButton = ({ price }: { price: number }) => (
+    <div className="relative currency-dropdown inline-flex items-center">
+      <button
+        type="button"
+        onClick={() => setShowCurrencyDropdown(!showCurrencyDropdown)}
+        className="inline-flex items-center gap-1 text-2xl font-bold hover:bg-black/5 px-1 py-0.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30"
+      >
+        <span>{formatPrice(convertPrice(price, selectedCurrency), selectedCurrency)}</span>
+        <ChevronDown className="w-3 h-3 text-gray-400" />
+      </button>
+      
+      {showCurrencyDropdown && (
+        <div className="absolute top-full mt-1 left-0 bg-white rounded-lg shadow-xl border border-gray-200 z-50 min-w-[180px]">
+          {currencies.map((currency) => (
+            <button
+              key={currency.code}
+              onClick={() => {
+                setSelectedCurrency(currency.code);
+                setShowCurrencyDropdown(false);
+                if (currency.code !== 'INR') {
+                  fetchExchangeRates();
+                }
+              }}
+              className="w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-gray-50 transition-colors border-b border-gray-100 last:border-b-0 text-sm"
+            >
+              <span>{currency.flag}</span>
+              <div>
+                <div className="font-medium text-black">{currency.code}</div>
+                <div className="text-xs text-gray-500">{currency.name}</div>
+              </div>
+            </button>
+          ))}
+          {isLoadingRates && (
+            <div className="px-3 py-2 text-xs text-gray-500 border-t border-gray-100">
+              Updating rates...
+            </div>
+          )}
+          {isApiFailed && selectedCurrency !== 'INR' && (
+            <div className="px-3 py-2 text-xs text-orange-600 border-t border-gray-100">
+              Using approximate rates
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (!target.closest('.currency-dropdown')) {
+        setShowCurrencyDropdown(false);
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, []);
 
   const faqs = [
-    // {
-    //   question: "Can I upgrade or downgrade my plan anytime?",
-    //   answer: "Yes, you can change your plan at any time. Upgrades take effect immediately, while downgrades take effect at the end of your current billing cycle. You'll only pay the prorated difference."
-    // },
     {
-      question: "What's the difference between monthly and yearly billing?",
-      answer: "Yearly billing offers significant savings (10% off) and includes enhanced features like increased API limits, better SLA, and additional team members. You can switch between billing cycles at any time."
+      question: "Can I upgrade or downgrade my plan anytime?",
+      answer: "Yes, you can change plans at the end of your current billing cycle. Upgrades can be queued in advance."
     },
     {
       question: "What happens if I exceed my API limits?",
-      answer: "For Free and Open Source tiers, requests will be throttled after reaching the limit. Pro users get temporary overages with notifications, and Enterprise users have unlimited access with no restrictions."
+      answer: "Free users reset monthly. Pro users get limited overages with alerts, while Enterprise plans offer custom limits."
     },
-    // {
-    //   question: "Do you offer refunds?",
-    //   answer: "Yes, we offer a 30-day money-back guarantee for all paid plans. No questions asked. You can cancel anytime and receive a full refund within the first 30 days."
-    // },
+    {
+      question: "Do you offer refunds?",
+      answer: "No refunds at the moment. We recommend trying the Open Source before upgrading."
+    },
     {
       question: "Can I use my own API keys?",
-      answer: "Yes, all tiers except Open Source allow you to bring your own API keys for third-party services. This gives you more control and potentially lower costs for external integrations."
+      answer: "Yes, if you self-host the Open Source version. Free and Pro plans require our managed keys."
     },
     {
-      question: "How does the Pro trial work?",
-      answer: "The Pro trial gives you full access to all Pro features for 14 days, no credit card required. You can upgrade to continue using Pro features or downgrade to Free at any time."
+      question: "Do we get a Pro trial?",
+      answer: "Not yet. We'll add trials after the beta stabilizes. Early access users get priority for upcoming trials."
     },
     {
       question: "What kind of support do I get?",
-      answer: "Open Source users get community support, Free users get email support within 48 hours, Pro users get priority email support within 4 hours, and Enterprise users get 24/7 dedicated support with phone access."
+      answer: "Open Source: community support. Free: email replies within a week. Pro: priority email support within 48h."
     },
     {
       question: "Is my data secure?",
-      answer: "Absolutely. We use enterprise-grade security with encryption at rest and in transit. Pro and Enterprise plans include additional security features like SSO, audit logs, and compliance certifications."
+      answer: "Yes. We use enterprise-grade encryption at rest and in transit. Pro/Enterprise add SSO, Vault, audit logs, and Razorpay integration."
     }
   ];
 
@@ -76,68 +202,6 @@ export default function OurServicePage() {
               <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-12 leading-relaxed">
                 From open source to enterprise, we have the right solution for your collaboration needs.
               </p>
-              
-              {/* Billing Toggle */}
-              <div className="flex items-center justify-center gap-6 mb-10">
-                {/* Monthly Label */}
-                <span
-                  className={`text-base font-semibold transition-colors ${
-                    billingCycle === 'monthly' ? 'text-accent' : 'text-white/60'
-                  }`}
-                >
-                  Monthly
-                </span>
-
-                {/* Toggle Button */}
-                <button
-                  type="button"
-                  aria-label="Toggle billing cycle"
-                  onClick={() =>
-                    setBillingCycle(billingCycle === 'monthly' ? 'yearly' : 'monthly')
-                  }
-                  className="relative flex items-center w-16 h-8 rounded-full border border-accent bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
-                >
-                  {/* Slider */}
-                  <span
-                    className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-accent shadow transition-transform duration-200 ${
-                      billingCycle === 'yearly' ? 'translate-x-8' : 'translate-x-0'
-                    }`}
-                  />
-
-                  {/* Labels inside toggle */}
-                  <span
-                    className={`absolute left-2 text-xs font-semibold transition-colors ${
-                      billingCycle === 'monthly' ? 'text-accent' : 'text-white/50'
-                    }`}
-                  >
-                    M
-                  </span>
-                  <span
-                    className={`absolute right-2 text-xs font-semibold transition-colors ${
-                      billingCycle === 'yearly' ? 'text-accent' : 'text-white/50'
-                    }`}
-                  >
-                    Y
-                  </span>
-                </button>
-
-                {/* Yearly Label */}
-                <span
-                  className={`text-base font-semibold transition-colors ${
-                    billingCycle === 'yearly' ? 'text-accent' : 'text-white/60'
-                  }`}
-                >
-                  Yearly
-                </span>
-
-                {/* Save Badge */}
-                {billingCycle === 'yearly' && (
-                  <Badge className="bg-accent text-black font-semibold px-3 py-1 shadow">
-                    Save 10%
-                  </Badge>
-                )}
-              </div>
-
             </div>
           </div>
         </section>
@@ -161,7 +225,7 @@ export default function OurServicePage() {
                       <th className="text-center p-6 font-medium text-white min-w-[200px]">
                         <div className="flex flex-col items-center space-y-2">
                           <Code className="w-6 h-6" />
-                          <span>Free</span>
+                          <span>Personal</span>
                           <Badge className="bg-blue-500 text-white text-xs">Getting Started</Badge>
                         </div>
                       </th>
@@ -186,44 +250,32 @@ export default function OurServicePage() {
                     <tr className="border-b-2 border-gray-200 bg-gray-50">
                       <td className="p-6 font-bold text-black text-lg">Pricing</td>
                       <td className="p-6 text-center">
-                        <div className="text-2xl font-bold text-black">$0</div>
+                        <div className="text-2xl font-bold text-black">₹0</div>
                         <div className="text-sm text-gray-500">Forever</div>
                       </td>
                       <td className="p-6 text-center">
-                        <div className="text-2xl font-bold text-black">$0</div>
-                        <div className="text-sm text-gray-500">Forever</div>
+                        <div className="text-black">
+                          <CurrencyButton price={900} />
+                        </div>
+                        <div className="text-sm text-gray-500">/month</div>
                       </td>
                       <td className="p-6 text-center bg-primary/5">
-                        <div className="text-2xl font-bold text-primary">
-                          ${billingCycle === 'monthly' ? '12' : '130'}
+                        <div className="text-primary">
+                          <CurrencyButton price={2900} />
                         </div>
-                        <div className="text-sm text-gray-500">
-                          /{billingCycle === 'monthly' ? 'month' : 'year'}
-                        </div>
-                        {billingCycle === 'yearly' && (
-                          <div className="text-xs text-green-600 font-medium">Save 10%</div>
-                        )}
+                        <div className="text-sm text-gray-500">/month</div>
                       </td>
                       <td className="p-6 text-center">
                         <div className="text-2xl font-bold text-black">Custom</div>
                         <div className="text-sm text-gray-500">Contact us</div>
                       </td>
                     </tr>
-                    
+
                     {/* Get Started Row */}
                     <tr className="border-b-2 border-gray-200 bg-white">
                       <td className="p-6 font-bold text-black text-lg">Get Started</td>
                       <td className="p-6 text-center">
-                        <Button
-                          className={`w-full h-10 font-medium transition-all duration-300 hover:scale-105 ${
-                            selectedPlan === 'opensource'
-                              ? 'bg-green-500 text-white'
-                              : 'bg-gray-900 text-white hover:bg-gray-800'
-                          } rounded-lg`}
-                          onMouseEnter={() => setSelectedPlan('opensource')}
-                          onMouseLeave={() => setSelectedPlan(null)}
-                          asChild
-                        >
+                        <Button className="w-full h-10 font-medium bg-green-500 text-white rounded-lg" asChild>
                           <a
                             href="https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh"
                             target="_blank"
@@ -234,169 +286,75 @@ export default function OurServicePage() {
                           </a>
                         </Button>
                       </td>
-                        <td className="p-6 text-center">
-                        <Button 
-                          className={`w-full h-10 font-medium transition-all duration-300 hover:scale-105 ${
-                          selectedPlan === 'free' 
-                            ? 'bg-blue-500 text-white' 
-                            : 'bg-gray-900 text-white hover:bg-gray-800'
-                          } rounded-lg`}
-                          onMouseEnter={() => setSelectedPlan('free')}
-                          onMouseLeave={() => setSelectedPlan(null)}
-                          asChild
-                        >
+                      <td className="p-6 text-center">
+                        <Button className="w-full h-10 font-medium bg-blue-500 text-white rounded-lg" asChild>
                           <a href="/early-access">
-                          Get Started
-                          <ArrowRight className="w-4 h-4 ml-2" />
+                            Get Started
+                            <ArrowRight className="w-4 h-4 ml-2" />
                           </a>
                         </Button>
-                        </td>
+                      </td>
                       <td className="p-6 text-center bg-primary/5">
-                        <Button
-                          className={`w-full h-10 font-medium transition-all duration-300 hover:scale-105 ${
-                            selectedPlan === 'pro'
-                              ? 'bg-primary text-white shadow-lg'
-                              : 'bg-primary text-white hover:bg-primary/90'
-                          } rounded-lg`}
-                          onMouseEnter={() => setSelectedPlan('pro')}
-                          onMouseLeave={() => setSelectedPlan(null)}
-                          asChild
-                        >
+                        <Button className="w-full h-10 font-medium bg-primary text-white rounded-lg" asChild>
                           <a href="/early-access">
                             Subscribe Pro
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </a>
                         </Button>
                       </td>
-                        <td className="p-6 text-center">
-                        <Button 
-                          className={`w-full h-10 font-medium transition-all duration-300 hover:scale-105 ${
-                          selectedPlan === 'enterprise' 
-                            ? 'bg-blue-500 text-white' 
-                            : 'bg-gray-900 text-white hover:bg-gray-800'
-                          } rounded-lg`}
-                          onMouseEnter={() => setSelectedPlan('enterprise')}
-                          onMouseLeave={() => setSelectedPlan(null)}
-                          asChild
-                        >
+                      <td className="p-6 text-center">
+                        <Button className="w-full h-10 font-medium bg-gray-900 text-white rounded-lg" asChild>
                           <a
-                          href="https://www.linkedin.com/company/gitmesh"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                            href="https://www.linkedin.com/company/gitmesh"
+                            target="_blank"
+                            rel="noopener noreferrer"
                           >
-                          Contact Sales
-                          <ArrowRight className="w-4 h-4 ml-2" />
+                            Contact Sales
+                            <ArrowRight className="w-4 h-4 ml-2" />
                           </a>
                         </Button>
-                        </td>
+                      </td>
                     </tr>
 
                     {/* Feature Rows */}
                     <tr className="border-b border-gray-100">
-                      <td className="p-4 font-medium text-black">API Requests/Day</td>
+                      <td className="p-4 font-medium text-black">AI Analysis Requests/Month</td>
                       <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
                       <td className="p-4 text-center text-sm">500</td>
-                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">
-                        {billingCycle === 'monthly' ? '10,000' : '15,000'}
-                      </td>
-                      <td className="p-4 text-center text-sm">Custom</td>
+                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">2,000</td>
+                      <td className="p-4 text-center text-sm">Unlimited</td>
                     </tr>
-                    
                     <tr className="border-b border-gray-100">
-                      <td className="p-4 font-medium text-black">Support Type</td>
-                      <td className="p-4 text-center text-sm">Community</td>
-                      <td className="p-4 text-center text-sm">Email</td>
-                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">
-                        {billingCycle === 'monthly' ? 'Priority Email' : 'Priority + Chat'}
-                      </td>
-                      <td className="p-4 text-center text-sm">Custom</td>
+                      <td className="p-4 font-medium text-black">Repository Size Limit (Tokens)</td>
+                      <td className="p-4 text-center text-sm"></td>
+                      <td className="p-4 text-center text-sm">Up to 1M</td>
+                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">Up to 10M</td>
+                      <td className="p-4 text-center text-sm">Unlimited</td>
                     </tr>
-                    
-                    <tr className="border-b border-gray-100">
+                    {/* <tr className="border-b border-gray-100">
                       <td className="p-4 font-medium text-black">Private Repositories</td>
-                      <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
-                    <td className="p-4 text-center">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    <td className="p-4 text-center bg-primary/5">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    <td className="p-4 text-center">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    </tr>
-                    
+                      <td className="p-4 text-center text-sm"></td>
+                      <td className="p-4 text-center text-sm">5</td>
+                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">25</td>
+                      <td className="p-4 text-center text-sm">Unlimited</td>
+                    </tr> */}
                     <tr className="border-b border-gray-100">
-                      <td className="p-4 font-medium text-black">Custom API Keys</td>
-                      <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
-                    <td className="p-4 text-center">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>                    
-                    <td className="p-4 text-center bg-primary/5">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    <td className="p-4 text-center">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    </tr>
-                    
-                    <tr className="border-b border-gray-100">
-                      <td className="p-4 font-medium text-black">Security Features</td>
-                      <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
-                    <td className="p-4 text-center">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>                    <td className="p-4 text-center bg-primary/5">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    <td className="p-4 text-center">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    </tr>
-                    
-                    <tr className="border-b border-gray-100">
-                      <td className="p-4 font-medium text-black">SLA Guarantee</td>
+                      <td className="p-4 font-medium text-black">Advance Compliance Features</td>
                       <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
                       <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
                       <td className="p-4 text-center bg-primary/5">
-                        <div className="text-sm text-primary font-medium">
-                          {billingCycle === 'monthly' ? '99.9%' : '99.95%'}
-                        </div>
+                        <Check className="w-4 h-4 mx-auto text-blue-500" />
                       </td>
                       <td className="p-4 text-center">
-                        <div className="text-sm text-black font-medium">Custom</div>
+                        <Check className="w-4 h-4 mx-auto text-blue-500" />
                       </td>
                     </tr>
-                    
-                    <tr className="border-b border-gray-100">
-                      <td className="p-4 font-medium text-black">Team Members</td>
-                      <td className="p-4 text-center text-sm">1</td>
-                      <td className="p-4 text-center text-sm">3</td>
-                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">
-                        {billingCycle === 'monthly' ? '10' : '15'}
-                      </td>
-                      <td className="p-4 text-center text-sm">Custom</td>
-                    </tr>
-                    
-                    <tr className="border-b border-gray-100">
-                      <td className="p-4 font-medium text-black">Storage</td>
-                      <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
-                      <td className="p-4 text-center text-sm">1GB</td>
-                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">
-                        {billingCycle === 'monthly' ? '100GB' : '200GB'}
-                      </td>
-                      <td className="p-4 text-center text-sm">Custom</td>
-                    </tr>
-                    
                     <tr>
-                      <td className="p-4 font-medium text-black">Advanced Analytics</td>
-                      <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
-                      <td className="p-4 text-center"><X className="w-4 h-4 mx-auto text-red-400" /></td>
-                    <td className="p-4 text-center bg-primary/5">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
-                    <td className="p-4 text-center">
-                        <Check className="w-4 h-4 mx-auto text-blue-500" />
-                    </td>
+                      <td className="p-4 font-medium text-black">Support</td>
+                      <td className="p-4 text-center text-sm">Community Support</td>
+                      <td className="p-4 text-center text-sm">Email Support</td>
+                      <td className="p-4 text-center text-primary font-semibold bg-primary/5 text-sm">Priority Email & Chat</td>
+                      <td className="p-4 text-center text-sm">Dedicated Account Manager</td>
                     </tr>
                   </tbody>
                 </table>
@@ -454,7 +412,6 @@ export default function OurServicePage() {
                 </div>
               ))}
             </div>
-            
           </div>
         </section>
       </main>

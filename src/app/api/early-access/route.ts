@@ -8,7 +8,7 @@ interface EarlyAccessRequest {
   name: string;
   email: string;
   company: string;
-  plan: 'free' | 'pro' | 'enterprise';
+  plan: 'personal' | 'pro' | 'enterprise';
   useCase: string;
 }
 
@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate plan
-    if (!['free', 'pro', 'enterprise'].includes(body.plan)) {
+    if (!['personal', 'pro', 'enterprise'].includes(body.plan)) {
       return NextResponse.json(
         { error: 'Invalid plan selection' },
         { status: 400 }

@@ -149,17 +149,17 @@ export default function EarlyAccessPage() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <Label htmlFor="name" className="text-sm font-medium">Full Name</Label>
-                            <Input id="name" type="text" required value={requestForm.name} onChange={(e) => setRequestForm({...requestForm, name: e.target.value})} placeholder="e.g., Jane Doe" className="mt-1"/>
+                            <Input id="name" type="text" required value={requestForm.name} onChange={(e) => setRequestForm({...requestForm, name: e.target.value})} placeholder="Your Full Name" className="mt-1"/>
                           </div>
                           <div>
                             <Label htmlFor="email" className="text-sm font-medium">Email Address</Label>
-                            <Input id="email" type="email" required value={requestForm.email} onChange={(e) => setRequestForm({...requestForm, email: e.target.value})} placeholder="jane.doe@example.com" className="mt-1"/>
+                            <Input id="email" type="email" required value={requestForm.email} onChange={(e) => setRequestForm({...requestForm, email: e.target.value})} placeholder="Your Email ID" className="mt-1"/>
                           </div>
                         </div>
                         
                         <div>
                           <Label htmlFor="company" className="text-sm font-medium">Company / Organization <span className="text-slate-500">(Optional)</span></Label>
-                          <Input id="company" type="text" value={requestForm.company} onChange={(e) => setRequestForm({...requestForm, company: e.target.value})} placeholder="e.g., Acme Inc." className="mt-1"/>
+                          <Input id="company" type="text" value={requestForm.company} onChange={(e) => setRequestForm({...requestForm, company: e.target.value})} placeholder="Your Company/ Organisation" className="mt-1"/>
                         </div>
 
                         <div>
@@ -178,8 +178,8 @@ export default function EarlyAccessPage() {
                             className="grid grid-cols-3 gap-4"
                           >
                             <div className="flex items-center space-x-2">
-                              <RadioGroupItem value="free" id="r1" />
-                              <Label htmlFor="r1">Free</Label>
+                              <RadioGroupItem value="personal" id="r1" />
+                              <Label htmlFor="r1">Personal</Label>
                             </div>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="pro" id="r2" />
@@ -255,13 +255,15 @@ export default function EarlyAccessPage() {
                       </form>
                     ) : (
                       <div className="text-center py-8">
-                        <h3 className="text-xl font-semibold text-slate-900 mb-2">Access Granted</h3>
+                        <h3 className="text-xl font-semibold text-slate-900 mb-2">Access Failed</h3>
                         <p className="text-slate-600 mb-6 max-w-sm mx-auto">
-                          Welcome to GitMesh. You now have full access to the early access program.
+                          Invalid GitMesh Code
                         </p>
-                        <Button className="w-full h-11">
-                          Continue to Github login
+                        <Button className="w-full h-11" asChild>
+                          <Link href="/">
+                          Try Again
                           <ArrowRight className="w-4 h-4 ml-2" />
+                          </Link>
                         </Button>
                       </div>
                     )}

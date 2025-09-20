@@ -36,22 +36,6 @@ export default function AdminDashboard() {
         plan: "pro",
         useCase: "We need GitMesh for our microservices architecture to improve code collaboration across teams."
       },
-      {
-        timestamp: "2025-09-14T09:15:00Z",
-        name: "Jane Smith",
-        email: "jane.smith@startup.io",
-        company: "StartupIO",
-        plan: "enterprise",
-        useCase: "Looking to implement GitMesh for our growing development team and multiple repositories."
-      },
-      {
-        timestamp: "2025-09-13T16:45:00Z",
-        name: "Alex Johnson",
-        email: "alex@freelancer.dev",
-        company: "",
-        plan: "free",
-        useCase: "Individual developer interested in exploring GitMesh for personal projects."
-      }
     ];
 
     setTimeout(() => {
@@ -72,7 +56,7 @@ export default function AdminDashboard() {
   });
 
   const planCounts = {
-    free: submissions.filter(s => s.plan === "free").length,
+    free: submissions.filter(s => s.plan === "personal").length,
     pro: submissions.filter(s => s.plan === "pro").length,
     enterprise: submissions.filter(s => s.plan === "enterprise").length,
   };
@@ -141,10 +125,10 @@ export default function AdminDashboard() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-slate-600">Free Plan</p>
+                    <p className="text-sm text-slate-600">Personal Plan</p>
                     <p className="text-2xl font-bold">{planCounts.free}</p>
                   </div>
-                  <Badge variant="secondary" className="text-lg px-3 py-1">Free</Badge>
+                  <Badge variant="secondary" className="text-lg px-3 py-1">Personal</Badge>
                 </div>
               </CardContent>
             </Card>
@@ -202,7 +186,7 @@ export default function AdminDashboard() {
                   className="px-3 py-2 border border-slate-300 rounded-md"
                 >
                   <option value="all">All Plans</option>
-                  <option value="free">Free</option>
+                  <option value="personal">Personal</option>
                   <option value="pro">Pro</option>
                   <option value="enterprise">Enterprise</option>
                 </select>

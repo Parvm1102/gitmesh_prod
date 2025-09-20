@@ -186,10 +186,6 @@ export function generateConfirmationEmailHTML(data: EmailTemplateData): string {
             <h3>Review Timeline</h3>
             <p><strong>We will review your application and respond within ${isPro ? '7 business days' : '15 business days'}.</strong></p>
             <p>As an open-source project, we receive numerous applications and cannot provide early access to everyone. However, we don't believe in making people wait long, so you will receive our decision soon.</p>
-            ${!isPro ? 
-              '<p>Pro plan applications have an increased chance of approval during this early stage, as revenue helps fund our infrastructure and development efforts to provide the best service possible.</p><p>We approve many free plan applications as well, so don\'t lose hope. We believe in making GitMesh accessible to developers at all levels.</p>' :
-              ''
-            }
           </div>
           
           ${!isPro ? `
@@ -242,21 +238,14 @@ APPLICATION SUMMARY:
 - Email: ${data.email}
 
 REVIEW TIMELINE:
-We will review your application and respond within ${isPro ? '7 business days' : '15 business days'}.
+We will review your application and respond within ${isPro ? '7 business days' : '10 business days'}.
 
 As an open-source project, we receive numerous applications and cannot provide early access to everyone. However, we don't believe in making people wait long, so you will receive our decision soon.
 
-${!isPro ? 
-  'Pro plans have higher approval chances as they help fund our infrastructure, though we still consider many free applications.' :
-  ''
-}
-
-${!isPro ? `
 TRY GITMESH NOW:
 While you wait for your application review, you can run GitMesh locally since we are an open-source project. This gives you immediate access to explore all features and capabilities.
 
 GitHub Repository: ${githubUrl}
-` : ''}
 
 Questions?
 Contact us at support@gitmesh.dev

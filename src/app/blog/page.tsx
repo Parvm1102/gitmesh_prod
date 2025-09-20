@@ -12,16 +12,6 @@ import Image from "next/image";
 
 // Mock blog data - replace with actual data source
 const blogPosts = [
-  {
-    id: 1,
-    title: "Introducing GitMesh: The Future of Open Source Collaboration",
-    excerpt: "Discover how GitMesh is revolutionizing the way developers collaborate on open source projects with innovative tools and features.",
-    author: "GitMesh Team",
-    date: "2025-01-15",
-    category: "Product Updates",
-    image: "/gitmesh.png",
-    readTime: "5 min read"
-  },
 ];
 
 const categories = ["All", "Product Updates", "Community", "Best Practices"];
