@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import LiquidEther from '@/components/ui/LiquidEther';
+import LightRays from '@/components/ui/LiquidEther';
 
 const HeroSection = () => {
   return (
@@ -7,40 +7,24 @@ const HeroSection = () => {
       id="hero-banner"
       className="relative flex min-h-screen w-full items-center justify-center bg-brand-black p-2 pt-20 md:p-4 md:pt-4"
     >
-      {/* Liquid Ether Cursor Animation */}
+      {/* Liquid Ether Cursor Animation - positioned absolutely behind content */}
       <div className="absolute inset-0 z-0">
-        <LiquidEther
-          colors={['#5227FF', '#FF9FFC', '#B19EEF']}
-          mouseForce={20}
-          cursorSize={100}
-          isViscous={false}
-          viscous={30}
-          iterationsViscous={32}
-          iterationsPoisson={32}
-          resolution={0.8}
-          isBounce={false}
-          autoDemo={false}
-          autoSpeed={0}
-          autoIntensity={0}
-          takeoverDuration={0}
-          autoResumeDelay={0}
-          autoRampDuration={0}
-          style={{ width: '100%', height: '100%' }}
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#00ffff"
+          raysSpeed={1.5}
+          lightSpread={0.8}
+          rayLength={1.2}
+          followMouse={true}
+          mouseInfluence={0.1}
+          noiseAmount={0.1}
+          distortion={0.05}
+          className="custom-rays"
         />
       </div>
 
       {/* Mobile-first responsive container */}
       <div className="relative z-10 w-full max-w-7xl">
-        <Image
-          src="/gitmesh_bg.gif"
-          alt="GitMesh open-source"
-          width={2000}
-          height={560}
-          className="h-auto w-full rounded-lg object-cover sm:object-contain"
-          quality={100}
-          priority
-          unoptimized
-        />
 
         {/* Overlay content with improved mobile responsiveness */}
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-black/10 p-2 md:gap-6 md:p-6 lg:gap-8 lg:p-8">
