@@ -33,6 +33,10 @@ export default function OurServicePage() {
     AUD: "A$"
   };
 
+  type CurrencySymbols = {
+    [key: string]: string;
+  };
+
   const currencies = [
     { code: "INR", name: "Indian Rupee", flag: "🇮🇳" },
     { code: "USD", name: "US Dollar", flag: "🇺🇸" },
@@ -79,7 +83,7 @@ export default function OurServicePage() {
   };
 
   const formatPrice = (price: number, currency: string) => {
-    const symbol = currencySymbols[currency];
+    const symbol = (currencySymbols as any)[currency];
     const prefix = isApiFailed && currency !== 'INR' ? '~' : '';
     return `${prefix}${symbol}${price}`;
   };

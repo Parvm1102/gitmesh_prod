@@ -11,8 +11,18 @@ import { Search, Calendar, Clock, User, ArrowRight, Sparkles } from "lucide-reac
 import Image from "next/image";
 
 // Mock blog data - replace with actual data source
-const blogPosts = [,
-];
+type BlogPost = {
+  id: number;
+  title: string;
+  excerpt: string;
+  author: string;
+  date: string;
+  category: string;
+  image: string;
+  readTime: string;
+};
+
+const blogPosts: BlogPost[] = [];
 
 const categories = ["All", "Product Updates", "Community", "Best Practices"];
 
