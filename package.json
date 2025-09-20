@@ -68,6 +68,7 @@
         "googleapis": "^159.0.0",
         "input-otp": "^1.4.2",
         "lucide-react": "^0.542.0",
+        "magic-string": "^0.30.19",
         "mini-svg-data-uri": "^1.4.4",
         "motion": "^12.23.12",
         "motion-dom": "^12.23.12",
