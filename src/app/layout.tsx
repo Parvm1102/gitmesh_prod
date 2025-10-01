@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
+import MaintenancePage from "@/components/MaintenancePage";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -14,6 +15,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isMaintenanceMode = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true';
+
   return (
     <html lang="en">
       <body className="antialiased">
@@ -28,8 +31,15 @@ export default function RootLayout({
           data-debug="true"
           data-custom-data='{"appName": "YourApp", "version": "1.0.0", "greeting": "hi"}'
         />
-        {children}
-        <VisualEditsMessenger />
+        
+        {isMaintenanceMode ? (
+          <MaintenancePage />
+        ) : (
+          <>
+            {children}
+            <VisualEditsMessenger />
+          </>
+        )}
       </body>
     </html>
   );
