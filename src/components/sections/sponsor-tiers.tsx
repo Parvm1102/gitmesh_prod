@@ -74,36 +74,6 @@ const SponsorTierCard = ({ tier }: { tier: Tier }) => {
 
 export default function SponsorTiers() {
   return (
-    <section id="sponsors" className="bg-primary py-20">
-      <div className="container mx-auto px-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
-            <div className="max-w-xl">
-                <h2 className="font-display text-5xl font-bold text-white mb-6">
-                  Project Supporters
-                </h2>
-                <p className="text-primary-foreground/90 text-base leading-relaxed mb-8">
-GitMesh is an AI-powered Git collaboration network delivering contextual code guidance, conversational onboarding, and automated task delegation.
-Supported by the Linux Foundation, LF Decentralized Trust, AIFAQ Hyperledger Labs who are leaders in open source and blockchain innovation.
-We help maintainers reduce burnout and scale projects faster, smarter, and more securely.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <CtaButton href="https://www.linkedin.com/company/gitmesh">
-                    Connect with Us
-                  </CtaButton>
-                  <CtaButton href="https://ko-fi.com/gitmesh">
-                    Sponsor Us
-                  </CtaButton>
-                </div>
-            </div>
-            {/* The illustration is omitted as the asset is not provided */}
-        </div>
-
-        <div className="space-y-20">
-          {sponsorTiersData.map((tier) => (
-            <SponsorTierCard key={tier.name} tier={tier} />
-          ))}
-        </div>
-      </div>
-    </section>
+    <div></div>
   );
 }

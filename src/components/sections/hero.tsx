@@ -37,11 +37,13 @@ const HeroSection = () => {
           />
           <div className="flex w-full flex-col items-center justify-center gap-2 md:gap-6">
             <a
-              href="/early-access"
+              href="https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex w-full max-w-[200px] items-center justify-center gap-1 rounded-full border border-black bg-brand-green px-2 py-1 text-center text-xs no-underline transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-green/90 hover:shadow-md md:w-auto md:max-w-none md:gap-3 md:px-6 md:py-3 md:text-base"
             >
               <span className="font-sans font-medium text-black">
-                Apply for Early Access
+                View on GitHub
               </span>
               <span className="flex h-3 w-3 items-center justify-center rounded-full border border-black bg-white transition-transform duration-300 group-hover:rotate-45 md:h-7 md:w-7">
                 <Image

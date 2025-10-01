@@ -15,24 +15,23 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 
-const sponsorsLinks: { title: string; href: string }[] = [
-  { title: "Our Service", href: "/our-service" },
-  { title: "Become a Sponsor", href: "https://ko-fi.com/gitmesh" },
+const sponsorsLinks: { title: string; href: string; external?: boolean }[] = [
+  { title: "Become a Sponsor", href: "https://ko-fi.com/gitmesh", external: true },
 ];
 
-const aboutLinks: { title: string; href: string }[] = [
-  { title: "Our Team", href: "https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh/graphs/contributors" },
-  { title: "Contact Us", href: "mailto:gitmesh.oss@gmail.com" },
+const aboutLinks: { title: string; href: string; external?: boolean }[] = [
+  { title: "Our Team", href: "https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh/graphs/contributors", external: true },
+  { title: "Contact Us", href: "mailto:support@gitmesh.dev", external: true },
 ];
 
-const cocLinks: { title: string; href: string }[] = [
-  { title: "Github Repository", href: "https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh" },
-  { title: "Contribution Guidelines", href: "https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh/blob/main/CONTRIBUTING.md" },
+const cocLinks: { title: string; href: string; external?: boolean }[] = [
+  { title: "Github Repository", href: "https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh", external: true },
+  { title: "Contribution Guidelines", href: "https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh/blob/main/CONTRIBUTING.md", external: true },
 ];
 
 const navItems = [
   { title: "About", links: aboutLinks },
-  { title: "Pricing", links: sponsorsLinks },
+  { title: "Sponsor", links: sponsorsLinks },
   { title: "OSS Contribution", links: cocLinks, width: "w-[250px]" },
 ];
 
@@ -85,6 +84,8 @@ const Navigation = () => {
                         href={link.href}
                         className="block py-1 text-sm text-gray-300 hover:text-[#D7FF7B]"
                         onClick={() => setIsMobileMenuOpen(false)}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
                       >
                         {link.title}
                       </a>
@@ -108,6 +109,8 @@ const Navigation = () => {
                   href="https://meet.google.com/esq-ihrs-btk"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-black bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent/90"
                   onClick={() => setIsMobileMenuOpen(false)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Weekly Dev Call
                 </a>
@@ -150,6 +153,8 @@ const Navigation = () => {
                                   index === 0 && "rounded-t-lg",
                                   index === item.links.length - 1 && "rounded-b-lg"
                                  )}
+                                 target={link.external ? "_blank" : undefined}
+                                 rel={link.external ? "noopener noreferrer" : undefined}
                                >
                                  <div className={cn(
                                    "flex w-full items-center justify-between p-4 hover:bg-accent transition-colors duration-150",
@@ -181,6 +186,8 @@ const Navigation = () => {
             <a
               href="https://meet.google.com/esq-ihrs-btk"
               className="group inline-flex items-center gap-2 rounded-full border border-black bg-accent px-4 py-2 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-md focus:outline-2 focus:outline-offset-2"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <span className="font-sans text-lg font-medium text-black">
                 Weekly Dev Call

@@ -20,7 +20,7 @@ const communities = [
   },
   {
     name: "Hyperledger Labs",
-    href: "https://www.lfdecentralizedtrust.org",
+    href: "https://github.com/hyperledger",
     logoUrl: "/users/hyperledger.png",
   },
   {

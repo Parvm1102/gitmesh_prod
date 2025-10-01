@@ -70,7 +70,7 @@ export default function Footer() {
             </div>
 
             <p className="font-sans text-sm text-white/80">
-              Copyright © 2025 GitMesh OSS LFDT. All rights reserved.
+              Copyright © 2025 GitMesh OSS. All rights reserved.
             </p>
           </div>
 
@@ -86,7 +86,7 @@ export default function Footer() {
                   <span className="font-display font-bold text-5xl md:text-6xl text-black tracking-wider">OSS</span>
               </div>
               <div className="mt-2">
-                  <span className="font-display font-bold text-5xl md:text-6xl text-accent tracking-wider" style={{textShadow: '2px 2px 0px #000, -2px 2px 0px #000, 2px -2px 0px #000, -2px -2px 0px #000'}}>LFDT</span>
+                  <span className="font-display font-bold text-5xl md:text-6xl text-accent tracking-wider" style={{textShadow: '2px 2px 0px #000, -2px 2px 0px #000, 2px -2px 0px #000, -2px -2px 0px #000'}}>LF Decentralized Trust</span>
               </div>
           </div>
         </div>

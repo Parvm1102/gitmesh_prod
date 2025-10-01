@@ -9,19 +9,19 @@ interface Speaker {
 
 const speakers: Speaker[] = [
   {
-    name: "Co-Founder, GitMesh",
+    name: "Maintainer, GitMesh",
     title: "Github: Parvm1102",
     link: "https://github.com/Parvm1102",
     image: "/parv.png",
   },
   {
-    name: "Founder, GitMesh",
+    name: "Owner, GitMesh",
     title: "Github: RAWx18",
     link: "https://github.com/RAWx18",
     image: "/ryan.png",
   },
   {
-    name: "Co-Founder, GitMesh",
+    name: "Maintainer, GitMesh",
     title: "Github: Ronit-Raj9",
     link: "https://github.com/Ronit-Raj9",
     image: "/ronit.png",

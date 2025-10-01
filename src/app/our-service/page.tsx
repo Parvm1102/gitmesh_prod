@@ -166,7 +166,7 @@ const faqs = [
   },
   {
     question: "Do I get a trial for Pro features?",
-    answer: "Trials are coming soon after our beta launch. Early access users will be the first to get priority trial invitations."
+    answer: "Trials are coming soon after our beta launch. You can start with the free Open Source edition to explore all features."
   },
   {
     question: "What support options do I get?",
@@ -321,16 +321,24 @@ const faqs = [
                       </td>
                       <td className="p-6 text-center">
                         <Button className="w-full h-10 font-medium bg-blue-500 text-white rounded-lg" asChild>
-                          <a href="/early-access">
-                            Get Started
+                          <a 
+                            href="https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View on GitHub
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </a>
                         </Button>
                       </td>
                       <td className="p-6 text-center bg-primary/5">
                         <Button className="w-full h-10 font-medium bg-primary text-white rounded-lg" asChild>
-                          <a href="/early-access">
-                            Subscribe Pro
+                          <a 
+                            href="https://github.com/LF-Decentralized-Trust-Mentorships/gitmesh"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View on GitHub
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </a>
                         </Button>
